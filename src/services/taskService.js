@@ -1,8 +1,12 @@
+//toda operação usa o userId, para ninguém mexer na tarefa dos outros.
+
 const prisma = require('../config/database');
 const AppError = require('../utils/AppError');
 
+// Cria o erro de "não encontrei".
 const notFound = () => new AppError(404, 'Tarefa não encontrada');
 
+// Lista as tarefas do usuário, das mais novas para as mais antigas.
 function list(userId, filters) {
   return prisma.task.findMany({
     where: { ...filters, userId },
