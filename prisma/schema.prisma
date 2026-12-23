@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum Status {
+    pendente
+    em_andamento
+    concluida
+}
+
+enum Priority {
+    baixa
+    media
+    alta
+}
+
+model User {
+    id        Int      @id @default(autoincrement())
+    name      String
+    email     String   @unique
+    password  String
+    createdAt DateTime @default(now())
+    tasks     Task[]
+
+    @@map("users")
+}
+
+model Task {
+    id          Int      @id @default(autoincrement())
+    title       String
+    description String?
+    status      Status   @default(pendente)
+    priority    Priority @default(media)
+    userId      Int
+    user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    
+    @@index([userId])
+    @@map("tasks")
+}
